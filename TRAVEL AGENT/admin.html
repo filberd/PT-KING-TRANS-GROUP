@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Access - PT KING GROUP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #000428, #004e92);
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+    .login-container, .admin-container {
+      display: none;
+      padding: 20px;
+    }
+    .login-container.active, .admin-container.active {
+      display: block;
+    }
+    h1, h2 {
+      text-align: center;
+      color: #00d9ff;
+    }
+    form {
+      max-width: 300px;
+      margin: 50px auto;
+      padding: 20px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background: #00d9ff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #0099cc;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: rgba(255,255,255,0.05);
+    }
+    table, th, td {
+      border: 1px solid white;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: rgba(0,0,0,0.6);
+    }
+    .status-lunas {
+      color: lightgreen;
+      font-weight: bold;
+    }
+    .status-belum {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN ADMIN -->
+  <div class="login-container active" id="loginBox">
+    <h1>Admin Login</h1>
+    <form onsubmit="return loginAdmin(event)">
+      <input type="text" id="adminId" placeholder="Masukkan ID" required>
+      <input type="password" id="adminPass" placeholder="Masukkan Password" required>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div class="admin-container" id="adminBox">
+    <h2>Data Penumpang - PT KING GROUP</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama Penumpang</th>
+          <th>No HP</th>
+          <th>Tanggal Berangkat</th>
+          <th>Kota Asal - Tujuan x Harga</th>
+          <th>Jumlah Orang</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="dataPenumpang">
+        <!-- Data penumpang ditampilkan di sini -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // ID & Password admin
+    const ADMIN_ID = "admin";
+    const ADMIN_PASS = "12345";
+
+    function loginAdmin(e) {
+      e.preventDefault();
+      let id = document.getElementById("adminId").value;
+      let pass = document.getElementById("adminPass").value;
+
+      if (id === ADMIN_ID && pass === ADMIN_PASS) {
+        document.getElementById("loginBox").classList.remove("active");
+        document.getElementById("adminBox").classList.add("active");
+        loadData();
+      } else {
+        alert("ID atau Password salah!");
+      }
+    }
+
+    // Contoh data dummy
+    let data = [
+      {
+        nama: "Budi Santoso",
+        hp: "081234567890",
+        tanggal: "2025-10-05",
+        rute: "Jakarta - Bandung x Rp250.000",
+        jumlah: 2,
+        status: "Lunas"
+      },
+      {
+        nama: "Siti Aminah",
+        hp: "082345678901",
+        tanggal: "2025-10-06",
+        rute: "Surabaya - Jakarta x Rp400.000",
+        jumlah: 1,
+        status: "Belum Lunas"
+      }
+    ];
+
+    function loadData() {
+      let tbody = document.getElementById("dataPenumpang");
+      tbody.innerHTML = "";
+      data.forEach((d, i) => {
+        let row = `
+          <tr>
+            <td>${i+1}</td>
+            <td>${d.nama}</td>
+            <td>${d.hp}</td>
+            <td>${d.tanggal}</td>
+            <td>${d.rute}</td>
+            <td>${d.jumlah}</td>
+            <td class="${d.status==='Lunas' ? 'status-lunas' : 'status-belum'}">${d.status}</td>
+          </tr>
+        `;
+        tbody.innerHTML += row;
+      });
+    }
+  </script>
+</body>
+</html>
